@@ -451,7 +451,7 @@ html, body {
   position: absolute;
   top: -3px;
   bottom: -3px;
-  left: 30%;
+  left: 50%;
   width: 0;
   border-left: 1.8px dashed var(--ink);
   pointer-events: none;
@@ -736,21 +736,28 @@ html, body {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: wave-ping 1.8s ease-out infinite;
+  animation: wave-ping var(--wave-speed, 1.8s) ease-out infinite;
 }
 
-.wave-arc.w2 { animation-delay: 0.55s; }
-.wave-arc.w3 { animation-delay: 1.1s; }
+.wave-arc.w2 { animation-delay: calc(var(--wave-speed, 1.8s) * 0.32); }
+.wave-arc.w3 { animation-delay: calc(var(--wave-speed, 1.8s) * 0.64); }
 
 .wave-arc.danger {
   stroke: #D9534F;
   stroke-width: 2.1;
-  animation-duration: 0.9s;
 }
 
 @keyframes wave-ping {
   0% { opacity: 0.85; transform: scale(0.75) translateX(0); }
   100% { opacity: 0; transform: scale(1.18) translateX(18px); }
+}
+
+.draggable-sensor {
+  cursor: ns-resize;
+}
+
+.draggable-sensor:active {
+  cursor: grabbing;
 }
 
 /* Buzzer Ripple Animations */
@@ -764,16 +771,20 @@ html, body {
 }
 
 .buzzer-active .buzzer-ripple {
-  animation: buzzer-ring 0.75s ease-out infinite;
+  animation: buzzer-ring var(--buzzer-speed, 0.75s) ease-out infinite;
 }
 
 .buzzer-active .buzzer-ripple.r2 {
-  animation-delay: 0.25s;
+  animation-delay: calc(var(--buzzer-speed, 0.75s) * 0.45);
 }
 
 @keyframes buzzer-ring {
-  0% { opacity: 0.9; transform: scale(0.8); }
-  100% { opacity: 0; transform: scale(1.65); }
+  0% { opacity: 0.95; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+
+.pastel-slider.sensor-slider {
+  background: linear-gradient(90deg, var(--lavender-soft) 0%, var(--lavender) 100%);
 }
 
 /* Interactive Slider & Controls below stage */
@@ -802,7 +813,7 @@ html, body {
   height: 10px;
   border-radius: var(--radius-pill);
   border: var(--border-thin);
-  background: linear-gradient(90deg, var(--coral) 0%, var(--coral) 30%, var(--mint) 30%, var(--mint) 100%);
+  background: linear-gradient(90deg, var(--coral) 0%, var(--coral) 50%, var(--mint) 50%, var(--mint) 100%);
   outline: none;
   cursor: pointer;
 }
@@ -915,7 +926,7 @@ html, body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 30%;
+  bottom: 50%;
   border-top: 1.5px dashed rgba(35, 35, 32, 0.45);
   pointer-events: none;
   z-index: 1;
@@ -1271,7 +1282,7 @@ html, body {
         </div>
         <div>
           <h1 class="brand-title">Smart Cane Monitor</h1>
-          <p class="brand-sub">ESP32-C3 SuperMini &bull; HC-SR04 &bull; Batas 30 cm</p>
+          <p class="brand-sub">ESP32-C3 SuperMini &bull; HC-SR04 &bull; Batas 1 m (100 cm)</p>
         </div>
       </div>
 
@@ -1342,7 +1353,7 @@ html, body {
                 </svg>
               </div>
               <div>
-                <span id="distanceValue" class="hero-value">48.0</span><span class="hero-unit">cm</span>
+                <span id="distanceValue" class="hero-value">135</span><span class="hero-unit">cm</span>
               </div>
               <div class="hero-label">JARAK<br/>TERDETEKSI</div>
             </div>
@@ -1353,12 +1364,12 @@ html, body {
           <div class="capsule-progress-wrap">
             <div class="capsule-track">
               <div id="distanceBarFill" class="capsule-fill"></div>
-              <div class="threshold-marker" title="Batas deteksi 30 cm"></div>
+              <div class="threshold-marker" title="Batas deteksi 1 meter (100 cm)"></div>
             </div>
             <div class="threshold-label">
               <span>0 cm</span>
-              <span class="thresh-mark-text">▲ Batas 30 cm</span>
-              <span>100+ cm</span>
+              <span class="thresh-mark-text">▲ Batas 1 m (100 cm)</span>
+              <span>200+ cm</span>
             </div>
           </div>
 
@@ -1420,7 +1431,7 @@ html, body {
             </div>
             <div>
               <div id="detectionTitle" class="detection-text-title">Tidak Ada Benda di Dekat Tongkat</div>
-              <div id="detectionSub" class="detection-text-sub">Jalur aman — benda berada lebih dari 30 cm.</div>
+              <div id="detectionSub" class="detection-text-sub">Jalur aman — benda berada lebih dari 1 meter (100 cm).</div>
             </div>
           </div>
 
@@ -1428,7 +1439,7 @@ html, body {
           <div class="power-control-card">
             <div class="power-control-info">
               <div class="power-title">Sakelar Buzzer (Blynk V3)</div>
-              <div id="powerSubText" class="power-sub">Buzzer aktif — akan berbunyi jika jarak ≤ 30 cm</div>
+              <div id="powerSubText" class="power-sub">Buzzer aktif — akan berbunyi jika jarak ≤ 1 m (100 cm)</div>
             </div>
             <button id="powerSwitchBtn" class="toggle-switch on" type="button" role="switch" aria-checked="true" aria-label="Sakelar ON OFF Buzzer V3">
               <span class="toggle-knob"></span>
@@ -1480,9 +1491,9 @@ html, body {
             <span id="angleHeaderBadge" class="badge-pill" style="padding:4px 9px; font-size:0.65rem;">0°</span>
           </div>
 
-          <div style="text-align:center; font-size:0.77rem; font-weight:600; line-height:1.35; padding:0 8px;">
-            Sentuh &amp; geser <strong>tongkat</strong> untuk mengayun,<br/>
-            geser <strong>kotak benda</strong> untuk uji jarak sensor HC-SR04.
+          <div style="text-align:center; font-size:0.75rem; font-weight:600; line-height:1.35; padding:0 6px;">
+            Geser <strong>tongkat</strong>, naik/turunkan <strong>sensor</strong>,<br/>
+            dan geser <strong>benda</strong> (≤ 1 m buzzer bunyi).
           </div>
         </div>
 
@@ -1491,21 +1502,21 @@ html, body {
           <div id="caneStage" class="cane-stage-card">
             <div class="cane-stage-hint">
               <span class="hint-chip" id="stageStatusChip">● Siap Disentuh</span>
-              <span class="hint-chip" id="stageDistChip">48 cm</span>
+              <span class="hint-chip" id="stageDistChip">135 cm</span>
             </div>
 
             <svg id="caneSvg" viewBox="0 0 380 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visualisasi interaktif Smart Cane ESP32-C3 dengan sensor ultrasonik dan benda">
               <!-- Ground / Floor dashed line -->
               <line x1="20" y1="292" x2="360" y2="292" stroke="#232320" stroke-width="1.6" stroke-dasharray="6 6" />
-              <!-- 30 cm Danger Zone Floor Highlight -->
+              <!-- 100 cm (1 m) Danger Zone Floor Highlight -->
               <rect id="dangerZoneFloor" x="155" y="286" width="84" height="12" rx="6" fill="#EEADA3" stroke="#232320" stroke-width="1.2" opacity="0.6" />
-              <text x="197" y="314" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#232320">ZONA ≤ 30 CM</text>
+              <text x="197" y="314" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#232320">ZONA ≤ 1 M</text>
 
               <!-- Distance measurement arrow line between sensor and obstacle -->
               <g id="measureLineGroup">
                 <line id="measureLine" x1="158" y1="210" x2="262" y2="210" stroke="#232320" stroke-width="1.5" stroke-dasharray="4 4" />
                 <rect id="measurePill" x="184" y="162" width="54" height="19" rx="9.5" fill="#FFFBF4" stroke="#232320" stroke-width="1.2" />
-                <text id="measureText" x="211" y="175" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#232320">48 cm</text>
+                <text id="measureText" x="211" y="175" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#232320">135 cm</text>
               </g>
 
               <!-- INTERACTIVE SMART CANE GROUP (rotates around wrist pivot 128, 68) -->
@@ -1537,26 +1548,30 @@ html, body {
                   <text x="152" y="61" font-family="DM Sans, sans-serif" font-size="8" font-weight="700" fill="#232320">BTN</text>
                 </g>
 
-                <!-- ESP32-C3 SuperMini Box attached to shaft -->
-                <g id="espBox" transform="translate(115, 118) rotate(-6)">
-                  <rect x="0" y="0" width="36" height="52" rx="10" fill="#B7DDC2" stroke="#232320" stroke-width="1.7" />
-                  <rect x="6" y="7" width="24" height="18" rx="4" fill="#232320" />
-                  <text x="18" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#F7CE66">C3</text>
+                <!-- ESP32-C3 SuperMini Box attached cleanly below handle -->
+                <g id="espBox" transform="translate(111, 96) rotate(-6)">
+                  <rect x="0" y="0" width="36" height="44" rx="10" fill="#B7DDC2" stroke="#232320" stroke-width="1.7" />
+                  <rect x="6" y="6" width="24" height="15" rx="4" fill="#232320" />
+                  <text x="18" y="16.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#F7CE66">C3</text>
                   <!-- Live Status LED on board -->
-                  <circle id="espLed" cx="11" cy="36" r="4.2" fill="#4CB06E" stroke="#232320" stroke-width="1.2" />
-                  <text x="11" y="46.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5.6" font-weight="800" fill="#232320">LED</text>
+                  <circle id="espLed" cx="11" cy="30" r="3.8" fill="#4CB06E" stroke="#232320" stroke-width="1.2" />
+                  <text x="11" y="39.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="5.2" font-weight="800" fill="#232320">LED</text>
 
-                  <!-- Buzzer Module mounted on upper-right of box -->
-                  <g id="buzzerGroup" transform="translate(29, 28)">
-                    <circle cx="0" cy="0" r="8" fill="#F7CE66" stroke="#232320" stroke-width="1.5" />
-                    <circle cx="0" cy="0" r="2.6" fill="#232320" />
-                    <circle class="buzzer-ripple r1" cx="0" cy="0" r="10" />
-                    <circle class="buzzer-ripple r2" cx="0" cy="0" r="10" />
+                  <!-- Buzzer Module mounted on right of box -->
+                  <g id="buzzerGroup" transform="translate(29, 25)">
+                    <circle cx="0" cy="0" r="7.5" fill="#F7CE66" stroke="#232320" stroke-width="1.5" />
+                    <circle cx="0" cy="0" r="2.4" fill="#232320" />
+                    <circle class="buzzer-ripple r1" cx="0" cy="0" r="9.5" />
+                    <circle class="buzzer-ripple r2" cx="0" cy="0" r="9.5" />
                   </g>
                 </g>
 
-                <!-- HC-SR04 Ultrasonic Sensor Module facing right -->
-                <g id="sensorModule" transform="translate(132, 195) rotate(-6)">
+                <!-- HC-SR04 Ultrasonic Sensor Module (DRAGGABLE UP & DOWN along shaft) -->
+                <g id="sensorModule" class="draggable-sensor" transform="translate(132, 195) rotate(-6)">
+                  <!-- Yellow Up/Down Drag Handle Badge on left side -->
+                  <circle cx="-18" cy="6" r="9.5" fill="#F7CE66" stroke="#232320" stroke-width="1.3" />
+                  <path d="M-18 1.5v9M-20.8 4l2.8-2.8 2.8 2.8M-20.8 8l2.8 2.8 2.8-2.8" fill="none" stroke="#232320" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+
                   <rect x="-8" y="-16" width="28" height="44" rx="7" fill="#CBB8E3" stroke="#232320" stroke-width="1.7" />
                   <!-- Two Ultrasonic Eyes -->
                   <circle cx="16" cy="-5" r="7" fill="#FFFBF4" stroke="#232320" stroke-width="1.6" />
@@ -1576,17 +1591,17 @@ html, body {
               <!-- DRAGGABLE OBSTACLE OBJECT -->
               <g id="obstacleGroup" class="draggable-obstacle" transform="translate(262, 0)">
                 <ellipse cx="26" cy="292" rx="28" ry="6" fill="#232320" opacity="0.12" />
-                <rect id="obstacleBody" x="0" y="168" width="52" height="122" rx="14" fill="#B7DDC2" stroke="#232320" stroke-width="2" />
+                <rect id="obstacleBody" x="0" y="138" width="52" height="152" rx="14" fill="#B7DDC2" stroke="#232320" stroke-width="2" />
                 <!-- Cute face / grip dots on obstacle -->
-                <rect x="11" y="185" width="30" height="8" rx="4" fill="#FFFBF4" stroke="#232320" stroke-width="1.2" opacity="0.85" />
-                <text x="26" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#232320">BENDA</text>
+                <rect x="11" y="156" width="30" height="8" rx="4" fill="#FFFBF4" stroke="#232320" stroke-width="1.2" opacity="0.85" />
+                <text x="26" y="206" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#232320">BENDA</text>
                 <!-- Grip lines for drag hint -->
-                <line x1="20" y1="240" x2="32" y2="240" stroke="#232320" stroke-width="1.6" stroke-linecap="round" />
-                <line x1="20" y1="248" x2="32" y2="248" stroke="#232320" stroke-width="1.6" stroke-linecap="round" />
-                <line x1="20" y1="256" x2="32" y2="256" stroke="#232320" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="20" y1="226" x2="32" y2="226" stroke="#232320" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="20" y1="234" x2="32" y2="234" stroke="#232320" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="20" y1="242" x2="32" y2="242" stroke="#232320" stroke-width="1.6" stroke-linecap="round" />
                 <!-- Left-right drag handle badge -->
-                <circle cx="26" cy="154" r="11" fill="#F7CE66" stroke="#232320" stroke-width="1.4" />
-                <path d="M21 154h10M23 151l-2.5 3 2.5 3M29 151l2.5 3-2.5 3" fill="none" stroke="#232320" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="26" cy="124" r="11" fill="#F7CE66" stroke="#232320" stroke-width="1.4" />
+                <path d="M21 124h10M23 121l-2.5 3 2.5 3M29 121l2.5 3-2.5 3" fill="none" stroke="#232320" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
               </g>
             </svg>
           </div>
@@ -1594,10 +1609,17 @@ html, body {
           <!-- Slider & Quick Physical Button Control -->
           <div class="stage-controls">
             <div class="slider-label-row">
-              <span>Geser Jarak Benda (Simulasi)</span>
-              <span id="sliderReadout" style="font-family:var(--font-mono);">48 cm</span>
+              <span>Jarak Benda (≤ 100 cm bunyi)</span>
+              <span id="sliderReadout" style="font-family:var(--font-mono);">135 cm</span>
             </div>
-            <input id="distanceSlider" class="pastel-slider" type="range" min="5" max="100" value="48" step="1" aria-label="Atur jarak simulasi objek" />
+            <input id="distanceSlider" class="pastel-slider" type="range" min="5" max="200" value="135" step="1" aria-label="Atur jarak simulasi objek" />
+
+            <div class="slider-label-row" style="margin-top:2px;">
+              <span>Posisi Sensor (Naik / Turun)</span>
+              <span id="sensorHeightReadout" style="font-family:var(--font-mono);">58 cm</span>
+            </div>
+            <input id="sensorHeightSlider" class="pastel-slider sensor-slider" type="range" min="25" max="85" value="58" step="1" aria-label="Atur tinggi posisi sensor ultrasonik pada tongkat" />
+
             <div class="stage-btn-row">
               <button id="holdMuteBtn" class="small-action-btn" type="button">
                 Mute (GPIO 0)
@@ -1685,7 +1707,7 @@ html, body {
             <!-- Capsule Bar Chart View -->
             <div id="chartTabView" class="capsule-chart-area">
               <div class="chart-threshold-line">
-                <span class="chart-threshold-tag">30 cm</span>
+                <span class="chart-threshold-tag">100 cm</span>
               </div>
               <!-- Bars rendered by app.js -->
             </div>
@@ -1697,7 +1719,7 @@ html, body {
                   <span class="pin-code">V0</span>
                   <span style="margin-left:6px; font-weight:600;">Jarak Sensor</span>
                 </div>
-                <strong id="pinV0">48.0 cm</strong>
+                <strong id="pinV0">135.0 cm</strong>
               </div>
               <div class="pin-row">
                 <div>
@@ -1845,9 +1867,9 @@ PING /external/api/isHardwareConnected?token=...</div>
      V3 : Sakelar ON/OFF buzzer (1 / 0)
    ========================================================== */
 
-const BATAS_JARAK_CM = 30.0;
+const BATAS_JARAK_CM = 100.0;
 const MIN_SIM_CM = 5;
-const MAX_SIM_CM = 100;
+const MAX_SIM_CM = 200;
 const MAX_HISTORY = 7;
 
 // Default credentials from user's Arduino sketch
@@ -1863,7 +1885,7 @@ const state = {
   lastSync: null,
 
   // Sensor & Blynk virtual pin states
-  distance: 48,               // V0 (cm), 0 = no echo in live mode
+  distance: 135,               // V0 (cm), 0 = no echo in live mode
   blynkSwitchV3: true,        // V3 (1 = ON, 0 = OFF)
   physicalBtnMuted: false,    // GPIO 0 held LOW = muted
   v1Text: 'ON',               // V1 ("ON" / "OFF")
@@ -1871,19 +1893,20 @@ const state = {
 
   // Interactive cane state
   caneAngle: 0,               // degrees (-26 to +28)
+  sensorHeightCm: 58,         // 25 (bawah) .. 85 (atas)
   audioEnabled: false,
   audioCtx: null,
   beepTimer: null,
 
   // Recent distance history for capsule bar chart
   history: [
-    { label: '1', val: 62 },
-    { label: '2', val: 54 },
-    { label: '3', val: 24 },
-    { label: '4', val: 45 },
-    { label: '5', val: 19 },
-    { label: '6', val: 72 },
-    { label: '7', val: 48 },
+    { label: '1', val: 162 },
+    { label: '2', val: 138 },
+    { label: '3', val: 74 },
+    { label: '4', val: 120 },
+    { label: '5', val: 52 },
+    { label: '6', val: 180 },
+    { label: '7', val: 135 },
   ],
   sampleSeq: 7,
   alertCount: 2,
@@ -1936,6 +1959,7 @@ const els = {
   measureText: $('measureText'),
   espLed: $('espLed'),
   buzzerGroup: $('buzzerGroup'),
+  sensorModule: $('sensorModule'),
   waveGroup: $('waveGroup'),
   canePushBtn: $('canePushBtn'),
   btnCapRect: $('btnCapRect'),
@@ -1944,6 +1968,8 @@ const els = {
   stageDistChip: $('stageDistChip'),
   distanceSlider: $('distanceSlider'),
   sliderReadout: $('sliderReadout'),
+  sensorHeightSlider: $('sensorHeightSlider'),
+  sensorHeightReadout: $('sensorHeightReadout'),
   holdMuteBtn: $('holdMuteBtn'),
   testSwingBtn: $('testSwingBtn'),
   resetCaneBtn: $('resetCaneBtn'),
@@ -2031,11 +2057,30 @@ function obstacleXToDistance(x) {
   return Math.round(MIN_SIM_CM + t * (MAX_SIM_CM - MIN_SIM_CM));
 }
 
+// Map sensor height (25..85 cm) onto the exact cane shaft rail (y = 248 bawah .. y = 160 atas)
+const MIN_SENSOR_CM = 25;
+const MAX_SENSOR_CM = 85;
+function sensorHeightToSvg(cm) {
+  const clamped = Math.max(MIN_SENSOR_CM, Math.min(MAX_SENSOR_CM, cm));
+  const t = (clamped - MIN_SENSOR_CM) / (MAX_SENSOR_CM - MIN_SENSOR_CM); // 0 bottom, 1 top
+  const y = 248 - t * (248 - 160);
+  // Shaft line goes (124, 74) -> (146, 282)
+  const shaftT = (y - 74) / (282 - 74);
+  const x = 124 + shaftT * (146 - 124) - 4;
+  return { x, y };
+}
+
+function svgYToSensorHeight(y) {
+  const clampedY = Math.max(160, Math.min(248, y));
+  const t = (248 - clampedY) / (248 - 160);
+  return Math.round(MIN_SENSOR_CM + t * (MAX_SENSOR_CM - MIN_SENSOR_CM));
+}
+
 // ===== Render All UI =====
 function render() {
   const { noEcho, isObjectClose, buzzerAllowed, buzzerRinging } = computeStatus();
 
-  // 1. Dynamic pastel header color (Mint = Aman, Coral = Benda <= 30cm)
+  // 1. Dynamic pastel header color (Mint = Aman, Coral = Benda <= 1 m / 100 cm)
   if (isObjectClose) {
     els.monitorHeader.classList.remove('theme-mint');
     els.monitorHeader.classList.add('theme-coral');
@@ -2055,7 +2100,7 @@ function render() {
     els.distanceBadge.className = 'badge-pill lavender';
     els.heroIconBadge.style.background = 'var(--yellow-soft)';
   } else if (isObjectClose) {
-    els.distanceBadge.textContent = 'BAHAYA ≤ 30 CM';
+    els.distanceBadge.textContent = 'BAHAYA ≤ 1 M';
     els.distanceBadge.className = 'badge-pill danger';
     els.heroIconBadge.style.background = 'var(--coral-soft)';
   } else {
@@ -2064,8 +2109,8 @@ function render() {
     els.heroIconBadge.style.background = 'var(--mint-soft)';
   }
 
-  // 3. Horizontal Capsule Distance Bar (0..100 cm)
-  const pct = noEcho ? 5 : Math.max(6, Math.min(100, state.distance));
+  // 3. Horizontal Capsule Distance Bar (0..200 cm, 100 cm / 1 m at 50%)
+  const pct = noEcho ? 5 : Math.max(6, Math.min(100, (state.distance / MAX_SIM_CM) * 100));
   els.distanceBarFill.style.width = `${pct}%`;
   els.distanceBarFill.classList.toggle('danger', isObjectClose);
 
@@ -2094,7 +2139,7 @@ function render() {
     els.detectionBanner.classList.add('detected');
     els.detectionTitle.textContent = `Benda Terdeteksi (${state.distance.toFixed(1)} cm)!`;
     els.detectionSub.textContent = buzzerRinging
-      ? 'Buzzer aktif berbunyi memberi peringatan.'
+      ? 'Buzzer aktif — makin dekat makin cepat & kencang.'
       : 'Buzzer sedang di-mute oleh tombol fisik / sakelar V3.';
     els.detectionIcon.innerHTML = `
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#232320" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -2103,7 +2148,7 @@ function render() {
       </svg>`;
   } else {
     els.detectionTitle.textContent = 'Tidak Ada Benda di Dekat Tongkat';
-    els.detectionSub.textContent = 'Jalur aman — benda berada lebih dari 30 cm.';
+    els.detectionSub.textContent = 'Jalur aman — benda berada lebih dari 1 meter (100 cm).';
     els.detectionIcon.innerHTML = `
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#232320" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 6L9 17l-5-5"/>
@@ -2118,27 +2163,45 @@ function render() {
   } else if (state.physicalBtnMuted) {
     els.powerSubText.textContent = 'Tombol fisik (GPIO 0) ditahan — buzzer sementara mute.';
   } else {
-    els.powerSubText.textContent = 'Buzzer aktif — akan berbunyi jika jarak ≤ 30 cm.';
+    els.powerSubText.textContent = 'Buzzer aktif — akan berbunyi jika jarak ≤ 1 m (100 cm).';
   }
 
   // 7. Interactive Smart Cane SVG Updates
   els.caneGroup.style.transform = `rotate(${state.caneAngle}deg)`;
   els.angleHeaderBadge.textContent = `${Math.round(state.caneAngle)}°`;
 
-  const obsX = distanceToObstacleX(noEcho ? 95 : state.distance);
+  // Move HC-SR04 sensor up/down along cane shaft
+  const sensorPos = sensorHeightToSvg(state.sensorHeightCm);
+  els.sensorModule.setAttribute('transform', `translate(${sensorPos.x.toFixed(1)}, ${sensorPos.y.toFixed(1)}) rotate(-6)`);
+  els.sensorHeightSlider.value = state.sensorHeightCm;
+  els.sensorHeightReadout.textContent = `${Math.round(state.sensorHeightCm)} cm`;
+
+  const obsX = distanceToObstacleX(noEcho ? 190 : state.distance);
   els.obstacleGroup.setAttribute('transform', `translate(${obsX.toFixed(1)}, 0)`);
   els.obstacleBody.setAttribute('fill', isObjectClose ? '#EEADA3' : '#B7DDC2');
 
-  // Update measure line between sensor and obstacle
-  const lineStart = 160;
+  // Update measure line between sensor and obstacle (tracks sensor height!)
+  const lineStart = sensorPos.x + 26;
   const lineEnd = Math.max(lineStart + 10, obsX - 2);
   const midX = (lineStart + lineEnd) / 2;
-  els.measureLine.setAttribute('x1', lineStart);
-  els.measureLine.setAttribute('x2', lineEnd);
+  const beamY = sensorPos.y + 6;
+  els.measureLine.setAttribute('x1', lineStart.toFixed(1));
+  els.measureLine.setAttribute('x2', lineEnd.toFixed(1));
+  els.measureLine.setAttribute('y1', beamY.toFixed(1));
+  els.measureLine.setAttribute('y2', beamY.toFixed(1));
   els.measurePill.setAttribute('x', (midX - 27).toFixed(1));
+  els.measurePill.setAttribute('y', (beamY - 26).toFixed(1));
   els.measureText.setAttribute('x', midX.toFixed(1));
+  els.measureText.setAttribute('y', (beamY - 13).toFixed(1));
   els.measureText.textContent = noEcho ? '∞' : `${Math.round(state.distance)} cm`;
   els.stageDistChip.textContent = noEcho ? 'No Echo' : `${Math.round(state.distance)} cm`;
+
+  // Dynamic wave & buzzer ripple speed (faster when closer!)
+  const closeRatio = isObjectClose ? 1 - Math.max(0, Math.min(1, state.distance / BATAS_JARAK_CM)) : 0;
+  const waveSpeed = isObjectClose ? (1.2 - closeRatio * 0.78).toFixed(2) : '1.80';
+  const buzzerSpeed = (1.0 - closeRatio * 0.74).toFixed(2);
+  els.caneSvg.style.setProperty('--wave-speed', `${waveSpeed}s`);
+  els.caneSvg.style.setProperty('--buzzer-speed', `${buzzerSpeed}s`);
 
   // Update ESP32 LED color
   if (buzzerRinging) {
@@ -2209,7 +2272,7 @@ function pushHistory(val) {
 function renderHistory() {
   if (!state.history.length) {
     els.chartTabView.innerHTML = `
-      <div class="chart-threshold-line"><span class="chart-threshold-tag">30 cm</span></div>
+      <div class="chart-threshold-line"><span class="chart-threshold-tag">100 cm</span></div>
       <div style="width:100%; text-align:center; color:var(--ink-muted); font-size:0.78rem; padding:40px 0;">
         Belum ada data riwayat.
       </div>`;
@@ -2236,7 +2299,7 @@ function renderHistory() {
   els.safeRatioFill.style.width = `${Math.max(12, safePct)}%`;
 
   const barsHtml = state.history.map((item, idx) => {
-    const heightPct = Math.max(18, Math.min(100, (item.val / 100) * 100));
+    const heightPct = Math.max(18, Math.min(100, (item.val / MAX_SIM_CM) * 100));
     const isDanger = item.val <= BATAS_JARAK_CM;
     const isSoft = idx % 2 === 0 && !isDanger;
     const cls = isDanger ? 'danger' : (isSoft ? 'lav-soft' : 'lav');
@@ -2251,12 +2314,25 @@ function renderHistory() {
 
   els.chartTabView.innerHTML = `
     <div class="chart-threshold-line">
-      <span class="chart-threshold-tag">30 cm</span>
+      <span class="chart-threshold-tag">100 cm</span>
     </div>
     ${barsHtml}`;
 }
 
-// ===== Web Audio Gentle Beep Simulation =====
+// ===== Web Audio Dynamic Beep Simulation (Makin dekat -> makin kencang, tinggi & cepat) =====
+function getBeepParams() {
+  const cm = Math.max(0, Math.min(BATAS_JARAK_CM, state.distance > 0 ? state.distance : BATAS_JARAK_CM));
+  const rasio = cm / BATAS_JARAK_CM; // 0.0 (dekat) -> 1.0 (100 cm / 1 m)
+  const dekat = 1.0 - rasio;         // 0.0 (jauh)  -> 1.0 (dekat)
+
+  return {
+    volume: 0.025 + dekat * dekat * 0.22,    // pelan (0.025) -> kencang (0.245)
+    freq: 1100 + dekat * 1600,               // 1100 Hz -> 2700 Hz
+    interval: cm <= 6 ? 115 : Math.round(115 + rasio * 400), // 115 ms (rapat) -> 515 ms (lambat)
+    duration: cm <= 6 ? 0.11 : 0.075 + dekat * 0.08,
+  };
+}
+
 function playBeepOnce() {
   if (!state.audioEnabled) return;
   try {
@@ -2266,16 +2342,17 @@ function playBeepOnce() {
     if (state.audioCtx.state === 'suspended') {
       state.audioCtx.resume();
     }
+    const { volume, freq, duration } = getBeepParams();
     const osc = state.audioCtx.createOscillator();
     const gain = state.audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.value = 1850;
-    gain.gain.value = 0.05;
+    osc.frequency.value = freq;
+    gain.gain.value = volume;
     osc.connect(gain);
     gain.connect(state.audioCtx.destination);
     osc.start();
-    gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + 0.14);
-    osc.stop(state.audioCtx.currentTime + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + duration);
+    osc.stop(state.audioCtx.currentTime + duration + 0.01);
   } catch (e) {
     // ignore audio restrictions
   }
@@ -2284,11 +2361,20 @@ function playBeepOnce() {
 function updateBeepLoop(shouldBeep) {
   if (shouldBeep && state.audioEnabled) {
     if (!state.beepTimer) {
-      playBeepOnce();
-      state.beepTimer = setInterval(playBeepOnce, 480);
+      const tick = () => {
+        const { buzzerRinging } = computeStatus();
+        if (!buzzerRinging || !state.audioEnabled) {
+          state.beepTimer = null;
+          return;
+        }
+        playBeepOnce();
+        const { interval } = getBeepParams();
+        state.beepTimer = setTimeout(tick, interval);
+      };
+      tick();
     }
   } else if (state.beepTimer) {
-    clearInterval(state.beepTimer);
+    clearTimeout(state.beepTimer);
     state.beepTimer = null;
   }
 }
@@ -2370,7 +2456,7 @@ function setMode(newMode) {
   } else {
     stopPolling();
     state.hardwareOnline = false;
-    if (state.distance <= 0) state.distance = 48;
+    if (state.distance <= 0) state.distance = 135;
   }
   render();
 }
@@ -2384,13 +2470,23 @@ function getSvgPoint(evt) {
   return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
 }
 
-let activeDrag = null; // 'cane' | 'obstacle' | null
+let activeDrag = null; // 'cane' | 'obstacle' | 'sensor' | null
 let dragStartX = 0;
 let dragStartAngle = 0;
 let obsOffsetX = 0;
+let sensorOffsetY = 0;
+
+els.sensorModule.addEventListener('pointerdown', (e) => {
+  e.stopPropagation();
+  activeDrag = 'sensor';
+  const p = getSvgPoint(e);
+  sensorOffsetY = p.y - sensorHeightToSvg(state.sensorHeightCm).y;
+  els.sensorModule.setPointerCapture(e.pointerId);
+  els.stageStatusChip.textContent = '● Menggeser Posisi Sensor';
+});
 
 els.caneGroup.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('#canePushBtn')) return; // let button handle click
+  if (e.target.closest('#canePushBtn') || e.target.closest('#sensorModule')) return;
   activeDrag = 'cane';
   const p = getSvgPoint(e);
   dragStartX = p.x;
@@ -2422,6 +2518,10 @@ window.addEventListener('pointermove', (e) => {
   } else if (activeDrag === 'obstacle') {
     const targetX = p.x - obsOffsetX;
     state.distance = obstacleXToDistance(targetX);
+    render();
+  } else if (activeDrag === 'sensor') {
+    const targetY = p.y - sensorOffsetY;
+    state.sensorHeightCm = svgYToSensorHeight(targetY);
     render();
   }
 });
@@ -2473,9 +2573,16 @@ els.distanceSlider.addEventListener('change', () => {
   render();
 });
 
+els.sensorHeightSlider.addEventListener('input', (e) => {
+  state.sensorHeightCm = Number(e.target.value);
+  els.sensorHeightReadout.textContent = `${state.sensorHeightCm} cm`;
+  render();
+});
+
 els.resetCaneBtn.addEventListener('click', () => {
   state.caneAngle = 0;
-  if (state.mode === 'sim') state.distance = 48;
+  state.sensorHeightCm = 58;
+  if (state.mode === 'sim') state.distance = 135;
   render();
 });
 
